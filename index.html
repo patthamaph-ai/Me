@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - ปัทมา แพงไธสง</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink-bg: #fff5f7;
+            /* พื้นหลังหลักชมพูอ่อนมาก */
+            --pink-sidebar: #ffe4ec;
+            /* พื้นหลังแถบซ้าย */
+            --pink-primary: #e86f94;
+            /* สีชมพูหลักสำหรับหัวข้อ/ปุ่ม */
+            --pink-secondary: #f497b6;
+            /* สีชมพูรอง */
+            --pink-soft-card: #ffffff;
+            /* สีพื้นหลังการ์ด */
+            --text-dark: #4a353b;
+            /* สีตัวอักษรหลัก (น้ำตาลอมชมพูเข้ม ให้อ่านสบายตา) */
+            --text-muted: #7d626a;
+            /* สีตัวอักษรรอง */
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--pink-bg);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+
+        /* Sidebar Navbar ด้านซ้าย (Desktop) และส่วนหัวด้านบน (Mobile) */
+        .sidebar-navbar {
+            background: linear-gradient(180deg, #ffd6e3 0%, #ffe9f0 100%);
+            border-bottom: 2px solid #f9c5d5;
+            box-shadow: 0 4px 15px rgba(232, 111, 148, 0.08);
+        }
+
+        @media (min-width: 992px) {
+            .sidebar-navbar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 320px;
+                min-height: 100vh;
+                border-bottom: none;
+                border-right: 2px solid #f9c5d5;
+                box-shadow: 4px 0 15px rgba(232, 111, 148, 0.08);
+                overflow-y: auto;
+                z-index: 1000;
+            }
+
+            .main-content {
+                margin-left: 320px;
+            }
+        }
+
+        /* กรอบรูปโปรไฟล์ */
+        .profile-img-wrapper {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(45deg, var(--pink-primary), #ffb3c6);
+            box-shadow: 0 8px 20px rgba(232, 111, 148, 0.25);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            background-color: #fff;
+        }
+
+        /* กล่องข้อมูลส่วนตัวใน Navbar */
+        .personal-info-box {
+            background-color: rgba(255, 255, 255, 0.78);
+            border-radius: 15px;
+            padding: 15px;
+            font-size: 0.88rem;
+            border: 1px solid #f8bbd0;
+        }
+
+        .personal-info-box i {
+            color: var(--pink-primary);
+            width: 22px;
+            display: inline-block;
+        }
+
+        /* เมนูนำทางใน Sidebar */
+        .nav-pills .nav-link {
+            color: var(--text-dark);
+            font-weight: 500;
+            border-radius: 12px;
+            padding: 10px 14px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-pills .nav-link:hover,
+        .nav-pills .nav-link.active {
+            background-color: var(--pink-primary);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(232, 111, 148, 0.3);
+        }
+
+        @media (min-width: 992px) {
+            .nav-pills .nav-link {
+                margin-bottom: 6px;
+            }
+
+            .nav-pills .nav-link:hover,
+            .nav-pills .nav-link.active {
+                transform: translateX(5px);
+            }
+        }
+
+        /* ส่วนเนื้อหาด้านขวา */
+        .section-card {
+            background-color: var(--pink-soft-card);
+            border: none;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 28px;
+            box-shadow: 0 6px 20px rgba(232, 111, 148, 0.07);
+            border-top: 4px solid var(--pink-secondary);
+        }
+
+        .section-title {
+            color: var(--pink-primary);
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge-pink {
+            background-color: #ffe4ec;
+            color: #c94a70;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+
+        .timeline-item {
+            border-left: 3px solid #f8bbd0;
+            padding-left: 20px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: "";
+            width: 14px;
+            height: 14px;
+            background-color: var(--pink-primary);
+            border: 3px solid #fff;
+            border-radius: 50%;
+            position: absolute;
+            left: -8.5px;
+            top: 4px;
+            box-shadow: 0 0 0 2px #f8bbd0;
+        }
+
+        .progress {
+            height: 10px;
+            border-radius: 10px;
+            background-color: #ffe4ec;
+        }
+
+        .progress-bar {
+            background-color: var(--pink-primary);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#resume-nav" data-bs-offset="100">
+
+    <!-- Sidebar Navbar (แสดงผลทันทีทั้งบนมือถือและคอมพิวเตอร์) -->
+    <nav id="resume-nav" class="sidebar-navbar d-flex flex-column align-items-stretch p-4">
+
+        <!-- รูปโปรไฟล์และชื่อ -->
+        <div class="text-center mt-1 mb-3">
+            <div class="profile-img-wrapper mb-3">
+                <!-- เปลี่ยนลิงก์รูปภาพตรง src ด้านล่างนี้เป็นรูปของคุณ -->
+                <img src="https://ui-avatars.com/api/?name=Patthama+P&background=ffccd5&color=c94a70&size=200"
+                    alt="ปัทมา แพงไธสง" class="profile-img">
+            </div>
+            <h5 class="fw-bold mb-1">นางสาวปัทมา แพงไธสง</h5>
+            <span class="badge bg-white text-dark border border-danger-subtle rounded-pill px-3 py-1 small">
+                กลุ่มเรียน IDI.68241 B
+            </span>
+        </div>
+
+        <!-- ข้อมูลส่วนตัวและช่องทางติดต่อ -->
+        <div class="personal-info-box w-100 mb-3">
+            <h6 class="fw-semibold mb-2" style="color: var(--pink-primary);">
+                <i class="bi bi-person-heart"></i> ข้อมูลส่วนตัว
+            </h6>
+            <ul class="list-unstyled mb-0">
+                <li class="mb-2">
+                    <i class="bi bi-cake2-fill"></i> <strong>วันเกิด:</strong> 22/12/2569
+                </li>
+                <li class="mb-2">
+                    <i class="bi bi-mortarboard-fill"></i> <strong>สถาบัน:</strong> มทร.อีสาน
+                </li>
+                <li class="mb-2">
+                    <i class="bi bi-building"></i> <strong>คณะ:</strong> บริหารธุรกิจ
+                </li>
+                <li class="mb-0">
+                    <i class="bi bi-laptop"></i> <strong>สาขา:</strong> ระบบสารสนเทศและนวัตกรรม
+                </li>
+            </ul>
+
+            <hr class="my-2 border-danger-subtle">
+
+            <h6 class="fw-semibold mb-2" style="color: var(--pink-primary);">
+                <i class="bi bi-chat-heart-fill"></i> ข้อมูลติดต่อ
+            </h6>
+            <ul class="list-unstyled mb-0">
+                <li class="mb-2">
+                    <i class="bi bi-telephone-fill"></i>
+                    <a href="tel:0933328588" class="text-decoration-none text-dark">093-332-8588</a>
+                </li>
+                <li class="mb-2">
+                    <i class="bi bi-line"></i> pum_2006
+                </li>
+                <li class="text-break">
+                    <i class="bi bi-envelope-fill"></i>
+                    <a href="mailto:sdpatthama2212@gmal.com"
+                        class="text-decoration-none text-dark">sdpatthama2212@gmal.com</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- เมนูเลื่อนไปยังส่วนต่างๆ -->
+        <ul
+            class="nav nav-pills flex-row flex-lg-column flex-wrap justify-content-center gap-2 gap-lg-0 w-100 mt-1 pb-1 pb-lg-0">
+            <li class="nav-item">
+                <a class="nav-link active" href="#about"><i class="bi bi-person-lines-fill me-2"></i>เกี่ยวกับฉัน</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#education"><i class="bi bi-book-half me-2"></i>ประวัติการศึกษา</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#skills"><i class="bi bi-stars me-2"></i>ทักษะความสามารถ</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#activities"><i class="bi bi-folder-check me-2"></i>ผลงานและกิจกรรม</a>
+            </li>
+        </ul>
+
+    </nav>
+
+    <!-- เนื้อหาหลักด้านขวา -->
+    <main class="main-content p-3 p-md-4 p-lg-5">
+        <div class="container-fluid px-0 px-md-2" style="max-width: 900px;">
+
+            <!-- ส่วนต้อนรับ / เกี่ยวกับฉัน -->
+            <section id="about" class="section-card">
+                <span class="badge-pink mb-3 d-inline-block">✨ Welcome to my Resume</span>
+                <h1 class="fw-bold mb-2">สวัสดีค่ะ, ฉันชื่อ <span style="color: var(--pink-primary);">ปัทมา
+                        แพงไธสง</span></h1>
+                <p class="text-muted mb-3">นักศึกษาสาขาระบบสารสนเทศและนวัตกรรม | คณะบริหารธุรกิจ</p>
+                <p class="lh-lg mb-0">
+                    นักศึกษาสายเทคโนโลยีหัวใจธุรกิจ
+                    ที่หลงใหลในการเปลี่ยนไอเดียและนวัตกรรมให้กลายเป็นระบบที่ใช้งานได้จริง พร้อมเปิดรับเทคโนโลยีใหม่ๆ
+                    อยู่เสมอ ทำงานร่วมกับทีมได้อย่างลงตัว
+                    และมุ่งมั่นพัฒนาทักษะรอบด้านเพื่อสร้างสรรค์โซลูชันที่ตอบโจทย์โลกธุรกิจยุคดิจิทัล
+                </p>
+            </section>
+
+            <!-- ประวัติการศึกษา -->
+            <section id="education" class="section-card">
+                <h3 class="section-title"><i class="bi bi-mortarboard-fill"></i> ประวัติการศึกษา</h3>
+                <div class="timeline-item">
+                    <span class="badge-pink mb-2 d-inline-block">กำลังศึกษาอยู่</span>
+                    <h5 class="fw-bold mb-1">มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน</h5>
+                    <p class="mb-1 fw-medium" style="color: var(--pink-primary);">
+                        คณะบริหารธุรกิจ สาขาระบบสารสนเทศและนวัตกรรม
+                    </p>
+                    <p class="text-muted small mb-0">กลุ่มเรียน: IDI.68241 B</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="badge-pink mb-2 d-inline-block">เคยศึกษา</span>
+                    <h5 class="fw-bold mb-1">วิทยาลัยอาชีวศึกษานครราชสีมา</h5>
+                    <p class="mb-1 fw-medium" style="color: var(--pink-primary);">
+                        สาขาคอมพิวเตอร์ธุรกิจ
+                    </p>
+                    <p class="text-muted small mb-0">เกรดเฉลี่ย 3.53</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="badge-pink mb-2 d-inline-block">เคยศึกษา</span>
+                    <h5 class="fw-bold mb-1">โรงเรียนห้วยแถลงพิทยาคม</h5>
+                    <p class="mb-1 fw-medium" style="color: var(--pink-primary);">
+                        ห้อง 4 สาขาวิทย์-คณิตทั่วไป
+                    </p>
+                    <p class="text-muted small mb-0">เกรดเฉลี่ย 3.68</p>
+                </div>
+            </section>
+
+            <!-- ทักษะความสามารถ -->
+            <section id="skills" class="section-card">
+                <h3 class="section-title"><i class="bi bi-stars"></i> ทักษะความสามารถ</h3>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <h6 class="fw-semibold mb-3">ทักษะด้านเทคโนโลยี (Hard Skills)</h6>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span>HTML5 / CSS3 / Bootstrap 5</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span>Microsoft Office (Word, Excel, PowerPoint)</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-0">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span>การออกแบบ UI / Canva</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h6 class="fw-semibold mb-3">ทักษะด้านการทำงาน (Soft Skills)</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge-pink">การทำงานเป็นทีม</span>
+                            <span class="badge-pink">การสื่อสารและประสานงาน</span>
+                            <span class="badge-pink">ความคิดสร้างสรรค์</span>
+                            <span class="badge-pink">การแก้ไขปัญหาเฉพาะหน้า</span>
+                            <span class="badge-pink">ความรับผิดชอบสูง</span>
+                            <span class="badge-pink">การเรียนรู้เทคโนโลยีใหม่</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ผลงานและกิจกรรม -->
+            <section id="activities" class="section-card">
+                <h3 class="section-title"><i class="bi bi-folder-check"></i> ผลงานและกิจกรรม</h3>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-4 h-100" style="background-color: #fff8fa; border: 1px solid #f8bbd0;">
+                            <h6 class="fw-bold" style="color: var(--pink-primary);">การพัฒนาเว็บไซต์เบื้องต้น</h6>
+                            <p class="small text-muted mb-0">ออกแบบและพัฒนาหน้าเว็บแนะนำตัวด้วย HTML5 และ Bootstrap 5
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-4 h-100" style="background-color: #fff8fa; border: 1px solid #f8bbd0;">
+                            <h6 class="fw-bold" style="color: var(--pink-primary);">กิจกรรมนักศึกษาคณะบริหารธุรกิจ</h6>
+                            <p class="small text-muted mb-0">
+                                เข้าร่วมกิจกรรมเสริมสร้างทักษะด้านสารสนเทศและนวัตกรรมทางธุรกิจ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="text-center text-muted small mt-4">
+                © 2026 Resume - นางสาวปัทมา แพงไธสง | สร้างด้วย HTML & Bootstrap 5
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
